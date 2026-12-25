@@ -22,7 +22,6 @@ article p{margin:0 0 16px}
 a.buy{display:block;min-height:52px;padding:13px 16px;margin-top:10px;border-radius:8px;background:var(--go);color:#fff;text-align:center;text-decoration:none}
 a.buy:hover{background:#17463b}a.buy:focus-visible,select:focus-visible{outline:3px solid #d08a1d;outline-offset:2px}
 .soon{padding:13px 16px;margin-top:10px;border:1px dashed var(--soft);border-radius:8px;text-align:center;color:var(--soft)}
-.next{font-size:30px;margin:44px 0 0}
 #ideas{margin-top:44px;padding:24px 20px;background:#fff;border:1px solid var(--line);border-radius:8px}
 #ideas p{margin:8px 0 0}#ideas .who{margin-top:16px}
 footer{padding-top:28px;color:var(--soft);font-size:15px}
@@ -52,7 +51,7 @@ footer{padding-top:28px;color:var(--soft);font-size:15px}
 <footer>The pictures are made with AI tools and directed by hand. The green book buttons open Amazon. This page collects nothing about you.</footer>
 </main>
 <script>
-// When Amazon approves a book, put its code here. A book with no code at all sits under "Coming next".
+// Only books that are on sale on Amazon stand here.
 // The QR code printed on our children's books opens this page with ?kids: children's books come first. Never change this address.
 const ideasEmail = ""; // the books' own email; the story ideas part stays hidden until it is filled
 const books = [
@@ -62,12 +61,6 @@ const books = [
    text: "Every morning a cheeky blue ghost steals the water pot in a small South Indian village. A nine-year-old boy and his little sister have an idea.", paper: "B0HX4ZFH66", ebook: "B0HX4M6L1P"},
   {id: "draw", kids: true, title: "Look & Draw 1", who: "For ages 3 to 5.", img: "look-and-draw.jpg",
    text: "30 small drawing adventures, from first lines to a whole pond. Wobbly lines are welcome.", paper: "B0HXFCMT3Z", ebook: null},
-  {id: "draw2", kids: true, title: "Look & Draw 2: My Little World", who: "For ages 5 to 8.", img: "look-and-draw-2.jpg",
-   text: "A roof becomes a house. A paper boat finds a pond. 30 playful practices with color, near and far, and moving shapes.", paper: "", ebook: null},
-  {id: "draw3", kids: true, title: "Look & Draw 3: The Neighbourhood Map", who: "For ages 7 to 10.", img: "look-and-draw-3.jpg",
-   text: "Sam, Pip and their family walk the same streets through four seasons. You draw what happens next, 71 times.", paper: "", ebook: null},
-  {id: "amma", title: "Amma, I'm Home", who: "An illustrated Telugu folk tale. For grown-ups.", img: "amma-im-home.jpg",
-   text: "Durga falls ill, and her son Praveen follows a stranger to find the herb she needs. Beneath the hill, a hundred oil lamps burn.", paper: "", ebook: ""},
 ];
 if (location.search === "?kids") books.sort((a, b) => !!b.kids - !!a.kids);
 const shop = document.getElementById("shop"), box = document.getElementById("books");
@@ -81,12 +74,11 @@ function button(what, code) {
   return [el("a", {className: "buy", href: `https://www.amazon.${shop.value}/dp/${code}`, textContent: what === "eBook" ? "Read the Kindle eBook" : "Get the paperback"})];
 }
 function draw() {
-  const live = b => b.paper || b.ebook, card = b => {
+  box.replaceChildren(...books.map(b => {
     const a = el("article", {id: b.id});
-    a.append(el("img", {src: b.img, alt: `Cover of ${b.title}`}), el("h2", {textContent: b.title}), el("p", {className: "who", textContent: b.who}), el("p", {textContent: b.text}), ...(live(b) ? [...button("paperback", b.paper), ...button("eBook", b.ebook)] : []));
+    a.append(el("img", {src: b.img, alt: `Cover of ${b.title}`}), el("h2", {textContent: b.title}), el("p", {className: "who", textContent: b.who}), el("p", {textContent: b.text}), ...button("paperback", b.paper), ...button("eBook", b.ebook));
     return a;
-  }, next = books.filter(b => !live(b));
-  box.replaceChildren(...books.filter(live).map(card), ...(next.length ? [el("h2", {className: "next", textContent: "Coming next"})] : []), ...next.map(card));
+  }));
 }
 shop.addEventListener("change", draw); draw();
 if (ideasEmail) {
