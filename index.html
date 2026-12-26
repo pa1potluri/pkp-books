@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PKP Studio Books</title>
-<meta name="description" content="Picture books from India: old stories, villages, and children who notice things.">
+<title>Indian picture books for children and adults | PKP Studio Books</title>
+<meta name="description" content="Naga &amp; Nagini, an illustrated Indian love story for adults. Pavi &amp; Siri: The Water Thief, for ages 5 to 8. Look &amp; Draw 1, for ages 3 to 5. On Amazon, by PKP Studio.">
+<link rel="canonical" href="https://pa1potluri.github.io/pkp-books/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pa1potluri.github.io/pkp-books/">
+<meta property="og:title" content="Indian picture books | PKP Studio Books">
+<meta property="og:description" content="Old stories, villages, and children who notice things. Watch the teaser of Naga &amp; Nagini: A Love Story.">
+<meta property="og:image" content="https://pa1potluri.github.io/pkp-books/naga-nagini.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--paper:#faf6ec;--ink:#2a2620;--soft:#6b6355;--line:#e2d9c5;--go:#1f5a4c}
 *{box-sizing:border-box}
@@ -24,6 +31,7 @@ a.buy:hover{background:#17463b}a.buy:focus-visible,select:focus-visible{outline:
 .soon{padding:13px 16px;margin-top:10px;border:1px dashed var(--soft);border-radius:8px;text-align:center;color:var(--soft)}
 #ideas{margin-top:44px;padding:24px 20px;background:#fff;border:1px solid var(--line);border-radius:8px}
 #ideas p{margin:8px 0 0}#ideas .who{margin-top:16px}
+article video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;margin:0 auto 18px;background:#05090f;box-shadow:0 2px 10px #0003}
 footer{padding-top:28px;color:var(--soft);font-size:15px}
 </style>
 </head>
@@ -55,7 +63,7 @@ footer{padding-top:28px;color:var(--soft);font-size:15px}
 // The QR code printed on our children's books opens this page with ?kids: children's books come first. Never change this address.
 const ideasEmail = ""; // the books' own email; the story ideas part stays hidden until it is filled
 const books = [
-  {id: "naga", title: "Naga & Nagini", who: "A love story in 116 pages. For adults.", img: "naga-nagini.jpg",
+  {id: "naga", title: "Naga & Nagini", who: "A love story in 116 pages. For adults.", img: "naga-nagini.jpg", film: "naga-teaser",
    text: "Deep under the mountain, in a hidden cave, live Naga and Nagini. They promise to guard Kubera's jewels until he returns. In the waiting, they fall in love.", paper: "B0HX9X126G", ebook: "B0HXFRMCPF"},
   {id: "water", kids: true, title: "Pavi & Siri: The Water Thief", who: "For ages 5 to 8.", img: "water-thief.jpg",
    text: "Every morning a cheeky blue ghost steals the water pot in a small South Indian village. A nine-year-old boy and his little sister have an idea.", paper: "B0HX4ZFH66", ebook: "B0HX4M6L1P"},
@@ -76,11 +84,18 @@ function button(what, code) {
 function draw() {
   box.replaceChildren(...books.map(b => {
     const a = el("article", {id: b.id});
-    a.append(el("img", {src: b.img, alt: `Cover of ${b.title}`}), el("h2", {textContent: b.title}), el("p", {className: "who", textContent: b.who}), el("p", {textContent: b.text}), ...button("paperback", b.paper), ...button("eBook", b.ebook));
+    a.append(el("img", {src: b.img, alt: `Cover of ${b.title}`}), el("h2", {textContent: b.title}), el("p", {className: "who", textContent: b.who}), el("p", {textContent: b.text}), ...(b.film ? [el("video", {src: `${b.film}.mp4`, poster: `${b.film}.jpg`, controls: true, preload: "none", playsInline: true, ariaLabel: `Teaser of ${b.title}, 30 seconds, with sound`})] : []), ...button("paperback", b.paper), ...button("eBook", b.ebook));
     return a;
   }));
 }
 shop.addEventListener("change", draw); draw();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+// The same book facts for Google and other search engines.
+const maker = {"@type": "Organization", name: "PKP Studio", url: "https://pa1potluri.github.io/"};
+document.head.append(el("script", {type: "application/ld+json", textContent: JSON.stringify({"@context": "https://schema.org", "@graph": books.map(b => ({
+  "@type": "Book", name: b.title, description: b.text, inLanguage: "en", author: maker, publisher: maker, image: new URL(b.img, "https://pa1potluri.github.io/pkp-books/").href, url: `https://pa1potluri.github.io/pkp-books/#${b.id}`,
+  workExample: [["Paperback", b.paper], ["EBook", b.ebook]].filter(e => e[1]).map(([f, code]) => ({"@type": "Book", bookFormat: `https://schema.org/${f}`, url: `https://www.amazon.com/dp/${code}`}))
+}))})}));
 if (ideasEmail) {
   const box = document.getElementById("ideas"); box.hidden = false;
   box.querySelector("a").href = `mailto:${ideasEmail}?subject=${encodeURIComponent("A story idea")}&body=${encodeURIComponent("My idea for a story:\n\n")}`;

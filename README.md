@@ -6,6 +6,12 @@ Picture books from Indian villages and old stories, by PKP Studio in Hyderabad.
 
 ![Pavi & Siri: The Water Thief](water-thief.jpg)
 
+## Teaser: Naga & Nagini, A Love Story
+
+[<img src="naga-teaser.jpg" width="270" alt="Watch the 30-second teaser of Naga &amp; Nagini">](https://pa1potluri.github.io/pkp-books/#naga)
+
+Deep under the mountain, in a hidden cave, live Naga and Nagini. [Watch the teaser](https://pa1potluri.github.io/pkp-books/#naga): 30 seconds, with sound.
+
 | Book | Editions |
 |---|---|
 | Pavi & Siri: The Water Thief | Paperback and Kindle |
